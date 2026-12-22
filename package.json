@@ -6,20 +6,34 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "remotion:studio": "remotion studio src/remotion/index.ts",
+    "remotion:preview": "remotion render src/remotion/index.ts UnifiedHeroCinematic public/videos/hero-preview.mp4 --scale=0.5",
+    "remotion:orbital-preview": "remotion render src/remotion/index.ts OrbitalPreview public/videos/orbital-preview.mp4 --scale=0.5",
+    "remotion:render": "remotion render src/remotion/index.ts UnifiedHeroCinematic public/videos/hero-final-1080p.mp4"
   },
   "dependencies": {
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "remotion": "^4.0.550",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

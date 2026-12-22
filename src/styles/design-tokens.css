@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Design Tokens — Unified Consumer Super App
+   Centralized, theme-agnostic tokens for colors, typography, spacing,
+   elevation, and motion. Update values here to re-theme the entire site.
+   ========================================================================== */
+
+:root {
+  /* --- Color Palette (Light Editorial Default) --- */
+  --color-bg-primary: #faf9f6;
+  --color-bg-secondary: #f3f1ec;
+  --color-bg-inverse: #0c0e14;
+
+  --color-surface-default: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-muted: #efede7;
+  --color-surface-glass: rgba(255, 255, 255, 0.78);
+
+  --color-text-primary: #11131a;
+  --color-text-secondary: #3f4454;
+  --color-text-muted: #686e82;
+  --color-text-inverse: #faf9f6;
+
+  /* Brand & Accent Tokens (Replaceable) */
+  --color-brand-primary: #3b28cc;
+  --color-brand-primary-hover: #2f1fa8;
+  --color-brand-primary-soft: rgba(59, 40, 204, 0.09);
+
+  --color-brand-secondary: #1e1b4b;
+  --color-accent: #c88a36;
+  --color-accent-soft: rgba(200, 138, 54, 0.14);
+
+  /* Border Tokens */
+  --color-border-subtle: rgba(17, 19, 26, 0.08);
+  --color-border-default: rgba(17, 19, 26, 0.14);
+  --color-border-strong: rgba(17, 19, 26, 0.26);
+
+  /* High-Contrast Showcase Tokens */
+  --color-showcase-bg: #120f29;
+  --color-showcase-surface: #1c183d;
+  --color-showcase-border: rgba(255, 255, 255, 0.12);
+  --color-showcase-text: #faf9f6;
+  --color-showcase-muted: rgba(250, 249, 246, 0.72);
+  --gradient-showcase:
+    radial-gradient(70% 80% at 85% 20%, rgba(124, 110, 246, 0.28) 0%, transparent 65%),
+    radial-gradient(60% 70% at 10% 90%, rgba(200, 138, 54, 0.16) 0%, transparent 60%),
+    linear-gradient(135deg, #120f29 0%, #1a153a 100%);
+
+  /* Gradient Tokens */
+  --gradient-hero:
+    radial-gradient(
+      80% 60% at 50% 0%,
+      rgba(59, 40, 204, 0.1) 0%,
+      rgba(200, 138, 54, 0.05) 45%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, #faf9f6 0%, #f3f1ec 100%);
+  --gradient-surface: linear-gradient(145deg, #ffffff 0%, #f5f3ee 100%);
+  --gradient-accent: linear-gradient(135deg, #3b28cc 0%, #5e4ae3 55%, #c88a36 100%);
+  --gradient-ambient: radial-gradient(
+    circle at 50% 50%,
+    rgba(59, 40, 204, 0.12) 0%,
+    rgba(200, 138, 54, 0.06) 40%,
+    transparent 72%
+  );
+
+  /* --- Typography Scale --- */
+  --font-display: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-display: clamp(2.625rem, 5vw, 4.75rem);
+  --text-h1: clamp(2.125rem, 3.8vw, 3.5rem);
+  --text-h2: clamp(1.75rem, 2.8vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 1.8vw, 1.625rem);
+  --text-body-lg: clamp(1.0625rem, 1.2vw, 1.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.22;
+  --leading-relaxed: 1.65;
+
+  --tracking-tight: -0.03em;
+  --tracking-normal: -0.01em;
+  --tracking-wide: 0.08em;
+
+  /* --- Layout & Spacing --- */
+  --container-max: 80rem; /* 1280px */
+  --container-narrow: 56rem; /* 896px */
+  --container-wide: 90rem; /* 1440px */
+
+  --section-py-sm: clamp(2.5rem, 4vw, 3.75rem);
+  --section-py-md: clamp(3.75rem, 6vw, 5.5rem);
+  --section-py-lg: clamp(5rem, 7.5vw, 7rem);
+
+  /* --- Radius --- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-full: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-sm: 0 1px 2px rgba(17, 19, 26, 0.05);
+  --shadow-md: 0 8px 24px -6px rgba(17, 19, 26, 0.08), 0 2px 6px -2px rgba(17, 19, 26, 0.04);
+  --shadow-lg: 0 20px 44px -12px rgba(17, 19, 26, 0.12), 0 4px 12px -4px rgba(17, 19, 26, 0.05);
+  --shadow-card-hover:
+    0 24px 52px -12px rgba(59, 40, 204, 0.14), 0 8px 20px -6px rgba(17, 19, 26, 0.08);
+
+  /* --- Motion Tokens --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 360ms;
+  --duration-slow: 640ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary: #0b0d13;
+    --color-bg-secondary: #121520;
+    --color-bg-inverse: #faf9f6;
+
+    --color-surface-default: #141824;
+    --color-surface-elevated: #1a1f2e;
+    --color-surface-muted: #181c29;
+    --color-surface-glass: rgba(20, 24, 36, 0.78);
+
+    --color-text-primary: #f5f4f0;
+    --color-text-secondary: #c5c9d6;
+    --color-text-muted: #8b92a8;
+    --color-text-inverse: #0b0d13;
+
+    --color-brand-primary: #7c6ef6;
+    --color-brand-primary-hover: #9185f8;
+    --color-brand-primary-soft: rgba(124, 110, 246, 0.16);
+
+    --color-brand-secondary: #c7d2fe;
+    --color-accent: #e2a952;
+    --color-accent-soft: rgba(226, 169, 82, 0.16);
+
+    --color-border-subtle: rgba(245, 244, 240, 0.08);
+    --color-border-default: rgba(245, 244, 240, 0.14);
+    --color-border-strong: rgba(245, 244, 240, 0.26);
+
+    --gradient-hero:
+      radial-gradient(
+        80% 60% at 50% 0%,
+        rgba(124, 110, 246, 0.16) 0%,
+        rgba(226, 169, 82, 0.07) 45%,
+        transparent 100%
+      ),
+      linear-gradient(180deg, #0b0d13 0%, #121520 100%);
+    --gradient-surface: linear-gradient(145deg, #161a26 0%, #11141e 100%);
+    --gradient-ambient: radial-gradient(
+      circle at 50% 50%,
+      rgba(124, 110, 246, 0.18) 0%,
+      rgba(226, 169, 82, 0.08) 40%,
+      transparent 72%
+    );
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+    --shadow-card-hover:
+      0 24px 52px -12px rgba(124, 110, 246, 0.22), 0 8px 20px -6px rgba(0, 0, 0, 0.5);
+  }
+}
