@@ -3,7 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { TRANSITION_SPRING_SNAPPY, buttonInteraction, navPanelReveal } from "@/animations";
 import { Container } from "@/components/common/Container";
@@ -13,12 +19,16 @@ import { cn } from "@/lib/utils";
 
 export function Header() {
   const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
+  const isHome = pathname === "/";
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isPastHero, setIsPastHero] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 24);
+    setIsPastHero(isHome && latest > window.innerHeight * 0.45);
   });
 
   useEffect(() => {
@@ -33,9 +43,17 @@ export function Header() {
   }, [mobileMenuOpen]);
 
   return (
-    <header
+    <motion.header
+      initial={isHome && !shouldReduceMotion ? { y: "-100%", opacity: 0 } : false}
+      animate={isHome && isPastHero ? { y: "-100%", opacity: 0 } : { y: 0, opacity: 1 }}
+      transition={{
+        duration: isPastHero ? 0.35 : 0.65,
+        delay: isHome && !isScrolled ? 1.05 : 0,
+        ease: [0.16, 1, 0.3, 1],
+      }}
       className={cn(
-        "sticky top-0 z-50 border-b backdrop-blur-xl transition-all duration-300",
+        "top-0 z-50 border-b backdrop-blur-xl transition-all duration-300",
+        isHome ? "fixed inset-x-0" : "sticky",
         isScrolled ? "border-border-subtle shadow-[var(--shadow-sm)]" : "border-border-subtle/60"
       )}
       style={{
@@ -159,6 +177,6 @@ export function Header() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

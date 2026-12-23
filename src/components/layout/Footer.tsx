@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/common/Container";
+import { FooterWave } from "@/components/layout/FooterWave";
 import { APP_MODULES } from "@/data/modules";
 import { FOOTER_NAV, FOOTER_SECTIONS } from "@/data/navigation";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -13,7 +14,8 @@ export async function Footer() {
   const currentYear = await getCurrentYear();
 
   return (
-    <footer className="border-t border-border-subtle bg-background-inverse text-foreground-inverse">
+    <footer className="relative bg-background-inverse text-foreground-inverse">
+      <FooterWave />
       <Container size="wide" className="py-14 lg:py-16">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           {/* Brand & Short Description */}
