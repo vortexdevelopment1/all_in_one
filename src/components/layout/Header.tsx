@@ -28,7 +28,8 @@ export function Header() {
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 24);
-    setIsPastHero(isHome && latest > window.innerHeight * 0.45);
+    const vh = window.innerHeight;
+    setIsPastHero(isHome && latest > vh * 0.45 && latest < vh * 1.45);
   });
 
   useEffect(() => {

@@ -26,6 +26,7 @@ import {
   Users,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { ModulesStoryShowcase } from "@/components/ui/ModulesStoryShowcase";
 import { APP_MODULES } from "@/data/modules";
 import { cn } from "@/lib/utils";
 
@@ -901,6 +902,9 @@ export function OrbitalHomeExperience() {
           className="pointer-events-none absolute -bottom-24 left-1/2 z-0 h-44 w-[140%] -translate-x-1/2 rounded-[100%] bg-gradient-to-r from-[#3b28cc] via-[#6d5ef2] to-[#3b28cc] opacity-90 blur-[2px]"
         />
       </section>
+
+      {/* Stage 3: 10 Everyday Modules Editorial Showcase */}
+      <ModulesStoryShowcase />
     </div>
   );
 }

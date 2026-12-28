@@ -1,5 +1,5 @@
 import { Container } from "@/components/common/Container";
-import { ModulesShowcaseGrid } from "@/components/ui/ModulesShowcaseGrid";
+import { ModulesStoryShowcase } from "@/components/ui/ModulesStoryShowcase";
 import { MaskedHeading, Reveal } from "@/components/ui/MotionPrimitives";
 
 export function ModulesSection() {
@@ -34,8 +34,8 @@ export function ModulesSection() {
           </Reveal>
         </div>
 
-        {/* Filterable 10-Module Bento Grid */}
-        <ModulesShowcaseGrid />
+        {/* Editorial 10-Module Showcase */}
+        <ModulesStoryShowcase />
       </Container>
     </section>
   );
