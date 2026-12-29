@@ -85,22 +85,6 @@ export async function Footer() {
               ))}
             </ul>
           </div>
-
-          {/* Core Modules Quick List */}
-          <div className="space-y-3 md:col-span-2">
-            <p className="text-xs font-semibold uppercase tracking-[var(--tracking-wide)] text-foreground-inverse/55">
-              Modules
-            </p>
-            <ul className="flex flex-col gap-2 text-xs text-foreground-inverse/70">
-              {APP_MODULES.slice(0, 5).map((mod) => (
-                <li key={mod.id}>
-                  <Link href="/modules" className="transition-colors hover:text-foreground-inverse">
-                    {mod.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         {/* Bottom Copyright Bar */}
